@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+title: Three-Phase LinDistFlow
+message: If you use this software, please cite the paper below.
+type: software
+authors:
+  - family-names: Xie
+    given-names: Yiheng
+    email: yxie5@caltech.edu
+    affiliation: California Institute of Technology
+version: 0.1.0
+date-released: "2026-12-13"
+repository-code: "https://github.com/caltech-netlab/3-phase-lindistflow-release"
+abstract: >-
+  A three-phase linearized distribution power flow (LinDistFlow) model
+  for unbalanced networks with general transformer connections
+  (wye-wye, delta-wye, wye-delta, delta-delta and open wye-wye; some
+  open-delta and split-phase banks are supported but not yet validated),
+  with an OpenDSS feeder parser and
+  reference implementations of single-phase and prior three-phase
+  LinDistFlow baselines.
+license: BSD-3-Clause
+preferred-citation:
+  type: generic
+  title: "Three-Phase DistFlow Models With Transformers: Structure and Closed-Form Solutions"
+  authors:
+    - family-names: Xie
+      given-names: Yiheng
+    - family-names: Xu
+      given-names: Han
+    - family-names: Low
+      given-names: Steven
+  year: 2026

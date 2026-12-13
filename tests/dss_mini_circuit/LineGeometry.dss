@@ -1,0 +1,12 @@
+! Minimal LineCode definitions used by Line.dss
+! IMPORTANT: The LineCode names are chosen to match WireData/CNData objects
+! so that downstream tooling (the dss_parser.py linecode-to-conductor matcher)
+! can recover reasonable ampacity-based S_ratings.
+
+! Overhead main (matches WireData.ACSR336)
+New LineCode.ACSR336 nphases=3 units=mi basefreq=60
+~ r1=0.30 x1=0.40 r0=0.90 x0=1.20 c1=3.4 c0=1.6
+
+! Underground / secondary cable proxy (matches CNData.CN1_0)
+New LineCode.CN1_0 nphases=3 units=mi basefreq=60
+~ r1=0.35 x1=0.08 r0=1.05 x0=0.25 c1=25 c0=12

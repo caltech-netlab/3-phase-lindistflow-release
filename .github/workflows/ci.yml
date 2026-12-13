@@ -1,0 +1,128 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# A new push to a branch cancels the run still in flight for that branch.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Main gate: the library plus its test dependencies, on every supported
+  # Python. Deliberately installs ONLY the `dev` extra -- the core package must
+  # import and the whole suite must pass without matplotlib or pygraphviz.
+  # ---------------------------------------------------------------------------
+  test:
+    name: Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false  # report every failing Python version, not just the first
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          # No pip cache: there is no lockfile, and dependency resolution from
+          # pyproject.toml is cheap for this dependency set.
+
+      - name: Install package (core + dev extra)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Show resolved environment
+        run: pip list
+
+      - name: Run test suite
+        run: pytest -q
+
+  # ---------------------------------------------------------------------------
+  # Packaging gate: build a wheel and import it from OUTSIDE the repo checkout.
+  # Running from another directory is the point -- inside the repo root, a
+  # broken wheel would still "import" via the source tree and hide the bug.
+  # ---------------------------------------------------------------------------
+  build:
+    name: Build wheel and import it
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build sdist and wheel
+        # The `rm -rf` is a no-op on a fresh checkout but guards two real traps
+        # if this job is ever reused on a dirty tree: setuptools does not prune
+        # stale files from build/lib (a deleted module can silently reappear in
+        # the wheel), and a local `build/` directory shadows the PyPA `build`
+        # module when resolving `python -m build`.
+        run: |
+          rm -rf build dist
+          python -m pip install --upgrade pip
+          pip install build
+          python -m build
+
+      - name: Install the built wheel
+        run: pip install dist/*.whl
+
+      - name: Import from outside the source tree
+        # `working-directory` puts us somewhere with no `src/` and no
+        # `three_phase_lindistflow/`, so the import can only resolve to the
+        # installed wheel. The printed path is asserted to live in site-packages.
+        working-directory: ${{ runner.temp }}
+        run: |
+          python - <<'PY'
+          import three_phase_lindistflow as ldf
+
+          path = ldf.__file__
+          print("imported from:", path)
+          assert "site-packages" in path, f"resolved to the source tree, not the wheel: {path}"
+
+          # Spot-check that the flat public API survived packaging.
+          for name in ("DataLoader", "solve_power_flow"):
+              assert hasattr(ldf, name), f"missing from packaged API: {name}"
+          print("packaged API looks good")
+          PY
+
+  # ---------------------------------------------------------------------------
+  # Optional: the `plot` extra pulls in pygraphviz, which needs the system
+  # graphviz headers (libgraphviz-dev). It is not required by the library, so
+  # this job is advisory only -- continue-on-error keeps a graphviz packaging
+  # break from turning the whole build red.
+  # ---------------------------------------------------------------------------
+  plot-extra:
+    name: Optional plot extra (advisory)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system graphviz headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y graphviz graphviz-dev
+
+      - name: Install package (plot + dev extras)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[plot,dev]"
+
+      - name: Check the plotting path is importable
+        run: |
+          python -c "import pygraphviz, matplotlib; import three_phase_lindistflow as ldf; print(ldf.plot_nx_graph)"

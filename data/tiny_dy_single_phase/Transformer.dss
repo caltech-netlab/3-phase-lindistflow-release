@@ -1,0 +1,3 @@
+New Transformer.DY1 Phases=3 Windings=2 XHL=1.0
+~ wdg=1 bus=bus0.1.2.3 conn=delta kV=12.47 kVA=500 %R=0.5
+~ wdg=2 bus=bus1.1.2.3 conn=wye kV=4.16 kVA=500 %R=0.5

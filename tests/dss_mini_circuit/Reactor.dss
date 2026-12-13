@@ -1,0 +1,2 @@
+! Use a small series reactor as a "fuse/link" so SwtControl can open it
+New Reactor.FUSE1 Phases=3 Bus1=BUS2.1.2.3 Bus2=BUS2F.1.2.3 R=0.001 X=0.0

@@ -1,0 +1,5 @@
+! Medium-voltage load (delta-connected, kV specified L-L)
+New Load.LoadMV Bus1=BUS2F.1.2.3 Phases=3 Conn=delta kV=12.47 kW=600 kvar=150 Model=1
+
+! Low-voltage load (delta-connected, kV specified L-L)
+New Load.LoadLV Bus1=BUSLV2.1.2.3 Phases=3 Conn=delta kV=0.48 kW=120 kvar=60 Model=1

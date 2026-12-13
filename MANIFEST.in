@@ -1,0 +1,9 @@
+# Source-distribution file list.
+#
+# The sdist ships the library, not the test suite. setuptools' sdist defaults would
+# otherwise pick up `tests/test*.py` on their own, and that subset cannot run: the tests
+# import `tests/conftest.py` and `tests/circuits.py` and resolve feeder models against the
+# repo-root `data/` directory, none of which belong in a distribution. Shipping a suite
+# that fails collection is worse than shipping none, so prune it and point contributors at
+# the git checkout (see README.md "Tests").
+prune tests

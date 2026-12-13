@@ -1,0 +1,15 @@
+Clear
+New Circuit.TwoBusDY basekV=2.4 pu=1.0 phases=3 bus1=bus0
+
+Redirect Vsource.dss
+Redirect Transformer.dss
+Redirect Load.dss
+Redirect setBaseKv.dss
+
+Set EarthModel=Carson
+Set maxiterations=100
+Set Maxcontroliter=100
+
+Set VoltageBases=[2.4, 0.24]
+calcv
+Solve

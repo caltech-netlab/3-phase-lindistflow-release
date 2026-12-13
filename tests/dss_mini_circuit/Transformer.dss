@@ -1,0 +1,9 @@
+! Regulator-style transformer (same kV both sides, taps adjusted by RegControl)
+New Transformer.REG1 Phases=3 Windings=2 XHL=1.0
+~ wdg=1 bus=BUS1.1.2.3 conn=wye kV=12.47 kVA=5000 %R=0.2
+~ wdg=2 bus=BUS2.1.2.3 conn=wye kV=12.47 kVA=5000 %R=0.2
+
+! Service transformer to a low-voltage secondary network
+New Transformer.XFM1 Phases=3 Windings=2 XHL=2.0
+~ wdg=1 bus=BUS4.1.2.3 conn=delta kV=12.47 kVA=1000 %R=0.5
+~ wdg=2 bus=BUSLV1.1.2.3 conn=wye   kV=0.48 kVA=1000 %R=0.5

@@ -1,0 +1,4 @@
+! Master.dss for the IEEE 13-node test feeder (OpenDSS IEEETestCases/13Bus)
+Clear
+// Compile the main feeder definition. It sets the voltage bases and solves the power flow itself.
+Compile IEEE13Nodeckt.dss

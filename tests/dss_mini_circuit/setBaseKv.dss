@@ -1,0 +1,9 @@
+! Explicitly set base kV for each bus (L-L kV for the bus voltage base)
+Setkvbase SOURCE 12.47
+Setkvbase BUS1 12.47
+Setkvbase BUS2 12.47
+Setkvbase BUS2F 12.47
+Setkvbase BUS3 12.47
+Setkvbase BUS4 12.47
+Setkvbase BUSLV1 0.48
+Setkvbase BUSLV2 0.48

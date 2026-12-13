@@ -1,0 +1,3 @@
+New Load.Load1_A Bus1=bus1.1 Phases=1 Conn=wye kV=12.47 kW=10 kvar=3.333 Model=1
+New Load.Load1_B Bus1=bus1.2 Phases=1 Conn=wye kV=12.47 kW=20 kvar=3.333 Model=1
+New Load.Load1_C Bus1=bus1.3 Phases=1 Conn=wye kV=12.47 kW=30 kvar=3.334 Model=1

@@ -1,0 +1,19 @@
+Clear
+New Circuit.TinyDYSinglePhase basekV=12.47 pu=1.0 phases=3 bus1=bus0
+
+Redirect Vsource.dss
+Redirect Transformer.dss
+Redirect LineGeometry.dss
+Redirect WireData.dss
+Redirect CNData.dss
+Redirect Line.dss
+Redirect Load.dss
+Redirect setBaseKv.dss
+
+Set EarthModel=Carson
+Set maxiterations=100
+Set Maxcontroliter=100
+
+Set VoltageBases=[12.47 4.16]
+calcv
+Solve

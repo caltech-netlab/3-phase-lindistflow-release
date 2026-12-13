@@ -1,0 +1,4 @@
+! Split original 3-phase loads into single-phase loads (one per phase)
+New Load.Load1_A Bus1=bus1.1 Phases=1 Conn=wye kV=0.24 kW=15.81 kvar=5.27 Model=1
+New Load.Load1_B Bus1=bus1.2 Phases=1 Conn=wye kV=0.24 kW=15.81 kvar=5.27 Model=1
+New Load.Load1_C Bus1=bus1.3 Phases=1 Conn=wye kV=0.24 kW=15.81 kvar=5.27 Model=1

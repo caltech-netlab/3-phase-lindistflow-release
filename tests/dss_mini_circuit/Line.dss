@@ -1,0 +1,9 @@
+! Source -> first bus
+New Line.L1 Bus1=SOURCE.1.2.3 Bus2=BUS1.1.2.3 length=0.10 units=mi LineCode=ACSR336
+
+! BUS2F -> BUS3 (after fuse link)
+New Line.L2 Bus1=BUS2F.1.2.3 Bus2=BUS3.1.2.3 length=0.15 units=mi LineCode=ACSR336
+New Line.L3 Bus1=BUS3.1.2.3 Bus2=BUS4.1.2.3 length=0.25 units=mi LineCode=ACSR336
+
+! Low-voltage secondary
+New Line.LV1 Bus1=BUSLV1.1.2.3 Bus2=BUSLV2.1.2.3 length=0.05 units=mi LineCode=CN1_0

@@ -1,0 +1,4 @@
+// This matches 2_bus_ablation.py
+New Transformer.DY1 Phases=3 Windings=2 XHL=4.7448
+~ wdg=1 bus=bus0.1.2.3 conn=delta kV=2.4 kVA=100 %R=0.7908
+~ wdg=2 bus=bus1.1.2.3 conn=wye kV=0.24 kVA=100 %R=0.7908

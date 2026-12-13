@@ -1,0 +1,25 @@
+Clear
+New Circuit.MiniFeeder basekV=12.47 pu=1.0 phases=3 bus1=SOURCE
+
+Redirect Vsource.dss
+Redirect Transformer.dss
+Redirect Reactor.dss
+Redirect RegControl.dss
+Redirect CNData.dss
+Redirect WireData.dss
+Redirect LineGeometry.dss
+Redirect Line.dss
+Redirect Load.dss
+Redirect Capacitor.dss
+Redirect Device.dss
+
+!-----Settings--------
+Set EarthModel=Carson
+Set maxiterations=100
+Set Maxcontroliter=100
+
+!-----Load Flow------
+Set VoltageBases=[12.47 0.48]
+calcv
+Redirect setBaseKv.dss
+Solve
