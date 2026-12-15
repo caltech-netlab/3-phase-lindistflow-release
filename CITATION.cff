@@ -8,7 +8,7 @@ authors:
     email: yxie5@caltech.edu
     affiliation: California Institute of Technology
 version: 0.1.0
-date-released: "2026-12-13"
+date-released: "2026-12-15"
 repository-code: "https://github.com/caltech-netlab/3-phase-lindistflow-release"
 abstract: >-
   A three-phase linearized distribution power flow (LinDistFlow) model
@@ -30,3 +30,9 @@ preferred-citation:
     - family-names: Low
       given-names: Steven
   year: 2026
+  # Placeholder: replace XXXX.XXXXX with the arXiv identifier once the preprint appears
+  # (and in the BibTeX entry of README.md).
+  identifiers:
+    - type: other
+      value: "arXiv:XXXX.XXXXX"
+      description: "arXiv identifier (placeholder until the preprint appears)"

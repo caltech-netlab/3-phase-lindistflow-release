@@ -681,16 +681,21 @@ for circuit_data, circuit_tag in zip(test_circuits, circuit_tags):
         i01 = I_gt[:, :, 0, :]  # (NS, NI, 3)
         l_jk = i01.reshape(NS, NI, 3, 1) @ np.conj(i01).reshape(NS, NI, 1, 3)  # (NS, NI, 3, 3)
         line_loss = z_jk @ l_jk @ np.conj(z_jk).swapaxes(-1, -2)  # (NS, NI, 3, 3)
-    # Adjust for transformer turns ratio
-    # TODO: do we need Gamma here?
+    # Delta-wye: z carries the primary (delta) winding current, i01 = -I_1 / a_jk. With I = Y V
+    # (bim.py: Y = GTI Y_YY GI for DY), a_jk V_1 = Gamma V_0 - z i01 (Gamma^T V_0 for DY_alt).
+    # Gamma only maps the bus 0 voltages onto the winding, which the models' A_j already does,
+    # so the term the models drop from v_1 needs no Gamma: it is z l z^H / a_jk^2.
     elif circuit_data[0]["element_type"] in ["DY", "DY_alt"]:
         a_jk = circuit_data[0]["turns_ratio"]
-        # The internal (delta) line flow is the bus 1 current injection negated
         i01 = -I_gt[:, :, 1, :] / a_jk  # (NS, NI, 3)
         l_jk = i01.reshape(NS, NI, 3, 1) @ np.conj(i01).reshape(NS, NI, 1, 3)  # (NS, NI, 3, 3)
         line_loss = z_jk @ l_jk @ np.conj(z_jk).swapaxes(-1, -2) / (a_jk ** 2) # (NS, NI, 3, 3)
-    # TODO: Not implemented
     else:
+        # The term is derived above for lines and delta-wye transformers only. For any other
+        # connection (YD_tr10 in circuit_tags) it is left at zero, so the "corrected" plots
+        # below show its model voltages uncorrected.
+        print(f"{circuit_tag}: no |z l z^H| term for {circuit_data[0]['element_type']}; "
+              "its corrected-voltage plots are uncorrected")
         line_loss = np.zeros((NS, NI, 3, 3), dtype=complex)
     line_loss_diag = np.real(np.diagonal(line_loss, axis1=-2, axis2=-1))  # (NS, NI, 3)
 
@@ -934,9 +939,12 @@ for circuit_data, circuit_tag in zip(test_circuits, circuit_tags):
         plt.close()
 
     """
-    Adding back the quadratic line loss term.
+    Correcting for the quadratic line loss term.
     """
-    # Using the magnitude of the quadratic line loss term, add it to the various model voltage solutions and then compare again.
+    # The linear models are driven by the bus 1 injection s_1 and drop the quadratic term. For a
+    # line, the sending-end flow is S_01 = -s_1 + z l, so v_1 = v_0 + s_1 z^H + z s_1^H - z l z^H
+    # exactly: the models overestimate v_1 by diag(z l z^H) (over a_jk^2 for a delta-wye
+    # transformer). That is subtracted from each model's voltage, which is then compared again.
     # Skip the BIM model (ground truth already).
     line_loss_add = np.abs(line_loss_diag)  # (NS, NI, 3)
     line_loss_add_1p = line_loss_add.mean(axis=-1)  # (NS, NI)
@@ -945,7 +953,6 @@ for circuit_data, circuit_tag in zip(test_circuits, circuit_tags):
     for s in range(NS):
         def corrected_voltage(name):
             v_model = model_results[name]["v_squared"]
-            # TODO: Should be +?
             if name in single_phase_models:
                 return np.sqrt(v_model.squeeze() - line_loss_add_1p)[s]
             return np.sqrt(v_model - line_loss_add)[s]
@@ -981,7 +988,7 @@ for circuit_data, circuit_tag in zip(test_circuits, circuit_tags):
                 label=f"{display_model_label(name)}",
                 color=model_color[name], linewidth=MODEL_LINEWIDTH,
             )
-        ax.set_title(rf"{circuit_tag}: Voltage error after adding $|z l z^H|$ — {case_names[s]}")
+        ax.set_title(rf"{circuit_tag}: Voltage error after subtracting $|z l z^H|$ — {case_names[s]}")
         ax.set_xlabel("Imbalance (%)")
         ax.set_ylabel("Mean Voltage Error (%)" if PERCENT_ERROR else "Mean |Δv|")
         ax.grid(True, **GRID_STYLE)

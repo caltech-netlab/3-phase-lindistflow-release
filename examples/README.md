@@ -7,7 +7,8 @@ extracts the linear model matrices `C_0, R, X, C_inv`, solves for per-unit volta
 magnitudes from nodal `p`/`q` injections, checks the result against the nonlinear
 backward/forward-sweep solver (`solve_power_flow`) on the IEEE 123-bus feeder, and plots the
 per-phase voltage profile along the main trunk. It runs in a couple of seconds on the small
-feeders bundled in `data/`.
+feeders bundled in `data/`, and it is saved with its outputs, so you can read it on GitHub
+without running it.
 
 To run it from a checkout:
 

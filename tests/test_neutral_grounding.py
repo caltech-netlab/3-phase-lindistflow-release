@@ -208,8 +208,8 @@ def test_loads_on_fewer_phases_in_an_island_are_rejected(phases):
 
 
 def test_the_linear_models_do_not_read_floating_neutral():
-    # The linear models give the same parameters whatever floating_neutral says (see the
-    # README for how each of them passes zero sequence through each transformer type).
+    # The linear models give the same parameters whatever floating_neutral says (see
+    # docs/reference.md for how each of them passes zero sequence through each transformer type).
     floating = [_line("src", "a"), _xfmr("YD", "a", "b", (True, False)), _line("b", "c"),
                 _xfmr("YY", "a", "d", (True, True)), _xfmr("DY_alt", "a", "e", (False, True))]
     grounded = [{k: v for k, v in e.items() if k != "floating_neutral"} for e in floating]
